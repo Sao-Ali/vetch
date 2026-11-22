@@ -130,11 +130,6 @@ spec:
             - message: managed inference supports at most 16 workers per VM
               rule: '!has(self.worker) || !has(self.workersPerVM) || self.workersPerVM
                 <= 16'
-            - message: managed workers require VM mode
-              rule: '!has(self.worker) || has(self.vmCount)'
-            - message: managed inference supports at most 16 workers
-              rule: '!has(self.worker) || !has(self.workersPerVM) || self.workersPerVM
-                <= 16'
           status:
             properties:
               appliedGeneration:

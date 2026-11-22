@@ -27,8 +27,6 @@ import (
 // +kubebuilder:validation:XValidation:rule="!has(self.vmCount) || self.vmCount == 0 || (has(self.workersPerVM) && has(self.model) && has(self.vm) && has(self.vm.guestImage) && has(self.vm.cpuCores) && has(self.vm.memory))",message="positive vmCount requires workersPerVM, model, guestImage, cpuCores, and memory"
 // +kubebuilder:validation:XValidation:rule="!has(self.worker) || has(self.vmCount)",message="managed workers require VM mode"
 // +kubebuilder:validation:XValidation:rule="!has(self.worker) || !has(self.workersPerVM) || self.workersPerVM <= 16",message="managed inference supports at most 16 workers per VM"
-// +kubebuilder:validation:XValidation:rule="!has(self.worker) || has(self.vmCount)",message="managed workers require VM mode"
-// +kubebuilder:validation:XValidation:rule="!has(self.worker) || !has(self.workersPerVM) || self.workersPerVM <= 16",message="managed inference supports at most 16 workers"
 type VirtualInferenceClusterSpec struct {
 	// nodes requests legacy dummy ConfigMaps.
 	// +kubebuilder:validation:Minimum=0
