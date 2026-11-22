@@ -31,6 +31,17 @@ each cluster mutation, record the commands and results, and remove only the
 dedicated test cluster and artifacts created for this pass. Never change a
 development or production cluster. A host reboot is outside this pass.
 
+This Mac has an SSH alias `vetch-linux` for the Linux server. Check that path
+with a read-only, noninteractive SSH command before concluding the host is
+unreachable; Rex's remote-host list is separate from SSH. If a local test fails
+only because the Codex sandbox denies loopback binds, rerun it with the needed
+execution permission or on the authorized Linux host. Record sandbox failures
+separately from product failures.
+Inspect the server's existing repository and clusters before a live check, then
+use a fresh isolated source checkout and cluster for the current commit. Do not
+update or clean the server's existing repository. Record its source SHA, the
+cluster context, and what was removed during cleanup.
+
 ## Loop rule
 
 For each finding, reproduce or gather direct evidence, make the smallest
