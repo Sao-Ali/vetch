@@ -11,9 +11,5 @@ func DeleteCmd() *cobra.Command {
 		Short: "Delete cluster",
 	}
 
-	cmd.AddCommand(
-		DemoCmd(),
-	)
-
 	return cmd
 }

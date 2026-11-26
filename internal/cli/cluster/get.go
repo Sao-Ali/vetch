@@ -11,9 +11,5 @@ func GetCmd() *cobra.Command {
 		Short: "Check cluster status.",
 	}
 
-	cmd.AddCommand(
-		DemoCmd(),
-	)
-
 	return cmd
 }
