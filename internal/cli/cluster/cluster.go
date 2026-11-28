@@ -5,7 +5,17 @@ package cluster
 
 import "github.com/spf13/cobra"
 
-func ClusterCmd() *cobra.Command {
+type ClusterFlags struct {
+	Kubeconfig *string
+	Namespace  *string
+}
+
+func ClusterCmd(kubeconfig *string, namespace *string) *cobra.Command {
+	clstr_flgs := &ClusterFlags{
+		Kubeconfig: kubeconfig,
+		Namespace:  namespace,
+	}
+
 	// Create the cluster command
 	cmd := &cobra.Command{
 		Use:   "cluster",
@@ -14,10 +24,10 @@ func ClusterCmd() *cobra.Command {
 
 	// Add child commands
 	cmd.AddCommand(
-		CreateCmd(),
-		ListCmd(),
-		GetCmd(),
-		DeleteCmd(),
+		CreateCmd(clstr_flgs),
+		ListCmd(clstr_flgs),
+		GetCmd(clstr_flgs),
+		DeleteCmd(clstr_flgs),
 	)
 
 	return cmd

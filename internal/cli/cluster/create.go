@@ -18,7 +18,7 @@ type CreateFlags struct {
 	Memory       string
 }
 
-func CreateCmd() *cobra.Command {
+func CreateCmd(clstr_flgs *ClusterFlags) *cobra.Command {
 	flgs := &CreateFlags{}
 
 	cmd := &cobra.Command{

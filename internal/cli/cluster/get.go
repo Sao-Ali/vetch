@@ -5,10 +5,11 @@ package cluster
 
 import "github.com/spf13/cobra"
 
-func GetCmd() *cobra.Command {
+func GetCmd(clstr_flgs *ClusterFlags) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "get",
 		Short: "Check cluster status.",
+		Args:  cobra.ExactArgs(1),
 	}
 
 	return cmd

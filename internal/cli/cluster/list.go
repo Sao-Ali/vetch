@@ -5,7 +5,7 @@ package cluster
 
 import "github.com/spf13/cobra"
 
-func ListCmd() *cobra.Command {
+func ListCmd(clstr_flgs *ClusterFlags) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "list",
 		Short: "View clusters.",
