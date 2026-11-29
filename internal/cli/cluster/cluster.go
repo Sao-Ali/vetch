@@ -3,7 +3,7 @@ Copyright © 2026 NAME HERE <EMAIL ADDRESS>
 */
 package cluster
 
-import "github.com/spf13/cobra"
+import cobra "github.com/spf13/cobra"
 
 type ClusterFlags struct {
 	Kubeconfig *string

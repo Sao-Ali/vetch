@@ -4,8 +4,8 @@ Copyright © 2026 NAME HERE <EMAIL ADDRESS>
 package cli
 
 import (
-	"github.com/Sao-Ali/vetch/internal/cli/cluster"
-	"github.com/spf13/cobra"
+	cluster "github.com/Sao-Ali/vetch/internal/cli/cluster"
+	cobra "github.com/spf13/cobra"
 )
 
 type GlobalFlags struct {
