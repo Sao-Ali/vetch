@@ -95,6 +95,8 @@ func runCreate(cmd *cobra.Command, flgs *CreateFlags) error {
 	}
 
 	// send info to k8s
+	// create translates vic struct to JSON
+	// context allows ctrl + c concellation
 	if err := k8sCli.Create(cmd.Context(), vic); err != nil {
 		os.Exit(1)
 	}

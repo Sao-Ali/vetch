@@ -23,12 +23,10 @@ func ClusterCmd(kubeconfig *string, namespace *string) *cobra.Command {
 	}
 
 	// Add child commands
-	cmd.AddCommand(
-		CreateCmd(clstr_flgs),
-		ListCmd(clstr_flgs),
-		GetCmd(clstr_flgs),
-		DeleteCmd(clstr_flgs),
-	)
+	cmd.AddCommand(CreateCmd(clstr_flgs))
+	cmd.AddCommand(GetCmd(clstr_flgs))
+	cmd.AddCommand(ListCmd(clstr_flgs))
+	cmd.AddCommand(DeleteCmd(clstr_flgs))
 
 	return cmd
 }
