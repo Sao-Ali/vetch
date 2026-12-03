@@ -47,6 +47,7 @@ func runGet(cmd *cobra.Command, gtFlgs *GetFlags) error {
 	}
 
 	if err := k8sCli.Get(cmd.Context(), lookup, &vic); err != nil {
+		fmt.Println("Failed to get cluster.")
 		return err
 	}
 
