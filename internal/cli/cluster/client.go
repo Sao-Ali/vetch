@@ -8,9 +8,9 @@ import (
 	"os"
 
 	v1alpha1 "github.com/Sao-Ali/vetch/api/v1alpha1"
-	"k8s.io/apimachinery/pkg/runtime"           // translator
-	"k8s.io/client-go/tools/clientcmd"          // parser
-	"sigs.k8s.io/controller-runtime/pkg/client" // client
+	runtime "k8s.io/apimachinery/pkg/runtime"          // translator
+	clientcmd "k8s.io/client-go/tools/clientcmd"       // parser
+	client "sigs.k8s.io/controller-runtime/pkg/client" // client
 )
 
 func k8sClient(kubeconfig string) (client.Client, error) {
