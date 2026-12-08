@@ -6,11 +6,8 @@ and routing follow it and depend on access to compatible hardware and runtimes.
 The accepted deployment direction is a self-hosted central Linux machine.
 The local VM/agent/gateway path is implemented and tested, including real
 Qwen3 responses, enforced worker budgets, concurrent workers, and recovery.
-See [validation](local-inference-validation.md) for evidence and the remaining
-persistent-host acceptance gate. The next practical demonstration is the
-[MacBook SSH workflow](edge-device-testing-plan.md), followed by board-local
-inference investigation. The quarter headings below describe milestones, not
-a claim that every item is complete.
+Persistent-host acceptance remains open. The quarter headings below describe
+milestones, not a claim that every item is complete.
 
 ## Repository foundation — complete
 

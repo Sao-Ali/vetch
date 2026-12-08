@@ -1,6 +1,3 @@
-/*
-Copyright © 2026 NAME HERE <EMAIL ADDRESS>
-*/
 package cli
 
 import (
@@ -17,8 +14,9 @@ func RootCmd() *cobra.Command {
 	gflgs := &GlobalFlags{}
 
 	cmd := &cobra.Command{
-		Use:   "vetch",
-		Short: "Vetch is a Kubernetes-native platform for managing virtual AI inference infrastructure.",
+		Use:          "vetch",
+		Short:        "Vetch is a Kubernetes-native platform for managing virtual AI inference infrastructure.",
+		SilenceUsage: true,
 	}
 
 	cmd.PersistentFlags().StringVar(&gflgs.Kubeconfig, "kubeconfig", "", "Path to Kubeconfig file")
@@ -26,6 +24,8 @@ func RootCmd() *cobra.Command {
 
 	cmd.AddCommand(
 		cluster.ClusterCmd(&gflgs.Kubeconfig, &gflgs.Namespace),
+		modelCmd(),
+		inferCmd(),
 	)
 
 	return cmd

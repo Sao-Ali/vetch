@@ -105,7 +105,8 @@ User -> inference gateway -> capacity/health policy -> cloud worker or edge adap
   the VENTUNO Q. The board does not need to join the Kubernetes cluster.
 
 A standalone management REST API or database is not required for the initial
-control plane. CLI names and commands remain illustrative until implemented.
+control plane. The CLI manages clusters through Kubernetes and sends inference
+requests directly to the gateway.
 
 ## Worker resource model
 

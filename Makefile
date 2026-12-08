@@ -80,10 +80,18 @@ lint-config: golangci-lint ## Verify golangci-lint linter configuration
 ##@ Build
 
 .PHONY: build
-build: manifests generate fmt vet ## Build manager, agent, and gateway binaries.
+build: manifests generate fmt vet ## Build manager, agent, gateway, and CLI binaries.
 	go build -o bin/manager cmd/main.go
 	go build -o bin/agent ./cmd/agent
 	go build -o bin/gateway ./cmd/gateway
+	go build -o bin/vetch ./cmd/vetch
+
+CLI_INSTALL_DIR ?= $(HOME)/.local/bin
+
+.PHONY: install-cli
+install-cli: ## Install the Vetch CLI on your PATH.
+	mkdir -p "$(CLI_INSTALL_DIR)"
+	go build -o "$(CLI_INSTALL_DIR)/vetch" ./cmd/vetch
 
 .PHONY: run
 run: manifests generate fmt vet ## Run a controller from your host.

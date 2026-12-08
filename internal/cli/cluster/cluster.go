@@ -1,6 +1,3 @@
-/*
-Copyright © 2026 NAME HERE <EMAIL ADDRESS>
-*/
 package cluster
 
 import cobra "github.com/spf13/cobra"
@@ -27,6 +24,8 @@ func ClusterCmd(kubeconfig *string, namespace *string) *cobra.Command {
 	cmd.AddCommand(GetCmd(clstr_flgs))
 	cmd.AddCommand(ListCmd(clstr_flgs))
 	cmd.AddCommand(DeleteCmd(clstr_flgs))
+	cmd.AddCommand(WaitCmd(clstr_flgs))
+	cmd.AddCommand(UpdateCmd(clstr_flgs))
 
 	return cmd
 }

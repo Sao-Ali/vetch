@@ -1,6 +1,3 @@
-/*
-Copyright © 2026 NAME HERE <EMAIL ADDRESS>
-*/
 package cluster
 
 import (
@@ -35,7 +32,7 @@ func DeleteCmd(clstrFlgs *ClusterFlags) *cobra.Command {
 }
 
 func runDelete(cmd *cobra.Command, dltFlgs *DeleteFlags) error {
-	k8sCli, err := k8sClient(*dltFlgs.Kubeconfig)
+	k8sCli, namespace, err := k8sClient(*dltFlgs.Kubeconfig, *dltFlgs.Namespace)
 	if err != nil {
 		return err
 	}
@@ -43,15 +40,13 @@ func runDelete(cmd *cobra.Command, dltFlgs *DeleteFlags) error {
 	vic := &v1alpha1.VirtualInferenceCluster{
 		ObjectMeta: metav1.ObjectMeta{
 			Name:      dltFlgs.Name,
-			Namespace: *dltFlgs.Namespace,
+			Namespace: namespace,
 		},
 	}
 
 	if err := k8sCli.Delete(cmd.Context(), vic); err != nil {
-		fmt.Println("Failed to delete cluster.")
-		return err
+		return fmt.Errorf("delete cluster %s/%s: %w", namespace, dltFlgs.Name, err)
 	}
-
-	fmt.Println("Deleted cluster.")
-	return nil
+	_, err = fmt.Fprintf(cmd.OutOrStdout(), "Deleted cluster %s/%s\n", namespace, dltFlgs.Name)
+	return err
 }

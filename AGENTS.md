@@ -10,8 +10,9 @@ convergence, serving readiness, and HTTP inference through the gateway.
 
 Kubernetes is the management API. Prompts/results travel through the gateway,
 agent, and runtime, never through Kubernetes resources. This machine is the
-central server; physical edge registration/routing, the CLI, and persistent-host
-acceptance are follow-up work. AWS is not required for the current workflow.
+central server; the CLI supports cluster management and gateway inference.
+Physical edge registration/routing and persistent-host acceptance are follow-up
+work. AWS is not required for the current workflow.
 Do not add other infrastructure providers, runtimes, accelerator abstractions,
 databases, a management REST backend, a frontend, or monitoring until requested.
 

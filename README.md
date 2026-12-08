@@ -24,10 +24,18 @@ YAML -> Kubernetes API -> Vetch controller -> KubeVirt VM -> agent -> workers
 Prompt -> inference gateway -> matching ready backend -> generated response
 ```
 
-Start with the [inference YAML](config/samples/infrastructure_v1alpha1_virtualinferencecluster_inference.yaml),
-[local inference setup](docs/local-inference.md), and
-[validation results](docs/local-inference-validation.md). The current direction
-uses this machine as the central server; AWS is optional future infrastructure.
+Start with the [inference YAML](config/samples/infrastructure_v1alpha1_virtualinferencecluster_inference.yaml)
+and [architecture](docs/architecture.md). The current direction uses this
+machine as the central server; AWS is optional future infrastructure.
+
+Build the CLI with `make build`. `bin/vetch model list` shows catalog profiles;
+`bin/vetch cluster create NAME --model Qwen/Qwen3-0.6B --guest-image IMAGE`
+creates a managed VM using the packaged Qwen model. Use `cluster wait NAME` to
+wait for serving readiness, then `infer --model Qwen/Qwen3-0.6B --prompt TEXT`
+through a trusted gateway endpoint (loopback port 8082 by default). Custom guest
+models require `--model-file` and `--model-sha256`. The CLI uses the selected
+kubeconfig context and namespace unless overridden by flags. Verification for
+this branch: `make manifests generate`, `make lint-fix`, `make test`, and `make build`.
 
 ### Legacy placeholder mode
 
@@ -137,9 +145,6 @@ include generated CRDs and DeepCopy code in the change.
 - [Project roadmap](docs/roadmap.md)
 - [Evaluation plan](docs/evaluation.md)
 - [Development guide](docs/development.md)
-- [Local inference setup](docs/local-inference.md)
-- [Local inference validation](docs/local-inference-validation.md)
-- [MacBook SSH demo and edge-testing plan](docs/edge-device-testing-plan.md)
 
 Vetch manages inference infrastructure; it does not train models, design chips,
 emulate GPU hardware, or claim CPU performance equivalent to dedicated
